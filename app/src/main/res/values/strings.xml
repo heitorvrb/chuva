@@ -1,4 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Chuva</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="min_temp">min %1$s</string>
+    <string name="max_temp">max %1$s</string>
+    <string name="rain_chart_description">Hourly rain chart</string>
+    <string name="cities">Cities</string>
+    <string name="add_city">Add city</string>
+    <string name="search_city">Search city</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="my_location">My location</string>
+    <string name="rename">Rename</string>
+    <string name="remove">Remove</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="temperature">Temperature</string>
+    <string name="rain">Rain</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Millimeters (mm)</string>
+    <string name="inches">Inches (in)</string>
+    <string name="empty_cities">Add a city to see the hourly rain forecast.</string>
+    <string name="no_forecast">No forecast yet</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="location_denied">Location permission denied.</string>
+    <string name="location_disabled">Location is turned off.</string>
+    <string name="location_unavailable">Couldn\'t get your location.</string>
+    <string name="search_failed">Search failed. Check your connection.</string>
+    <string name="no_results">No cities found.</string>
+    <string name="widget_description">Today\'s hourly rain</string>
+    <string name="widget_pick_city">Choose a city</string>
+    <string name="widget_no_data">No data</string>
+    <string name="widget_opacity">Background opacity</string>
+    <string name="widget_city">City</string>
+    <string name="widget_no_cities">Open Chuva and add a city first.</string>
+    <string name="open_app">Open Chuva</string>
 </resources>

@@ -5,10 +5,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = android.app.Application::class)
 class RainChartRendererTest {
     private val text = ChartText({ "%.1f".format(it) }, { it.toString() })
 

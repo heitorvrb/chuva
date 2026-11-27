@@ -82,3 +82,14 @@ fun RainChart(precipMm: List<Double>, text: ChartText, modifier: Modifier = Modi
         }
     }
 }
+
+/** Mesmo desenho do widget, para a prévia na tela de configuração. */
+@Composable
+fun RainChartWidgetPreview(precipMm: List<Double>, text: ChartText, modifier: Modifier = Modifier) {
+    val density = LocalDensity.current
+    ComposeCanvas(modifier) {
+        drawIntoCanvas { c ->
+            drawRainChart(c.nativeCanvas, precipMm, size.width, size.height, ChartMode.WIDGET, density.density, 10f * density.density, text)
+        }
+    }
+}
