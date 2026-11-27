@@ -319,6 +319,8 @@ private fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
             Text(stringResource(R.string.rain), style = MaterialTheme.typography.titleSmall, color = Blue)
             Choice(stringResource(R.string.millimeters), settings.precipUnit == PrecipUnit.MM) { vm.setPrecipUnit(PrecipUnit.MM) }
             Choice(stringResource(R.string.inches), settings.precipUnit == PrecipUnit.INCH) { vm.setPrecipUnit(PrecipUnit.INCH) }
+            Spacer(Modifier.height(32.dp))
+            Text(stringResource(R.string.data_source), style = MaterialTheme.typography.bodySmall, color = Color(0xFF888888))
         }
     }
 }

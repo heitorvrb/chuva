@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Chuva</string>
+    <string name="data_source" translatable="false">Weather data by Open-Meteo.com (CC BY 4.0)</string>
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
     <string name="min_temp">min %1$s</string>
