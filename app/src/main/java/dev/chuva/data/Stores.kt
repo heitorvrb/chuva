@@ -149,7 +149,11 @@ class ForecastRepository(
     private val cache: ForecastCache,
     private val nowEpochSec: () -> Long = { System.currentTimeMillis() / 1000 },
 ) {
-    suspend fun refresh(city: City): Result<Forecast> = runCatching {
-        api.forecast(city.latitude, city.longitude, nowEpochSec())
-    }.onSuccess { cache.put(city.id, it) }
+    suspend fun refresh(city: City): Result<Forecast> = try {
+        Result.success(api.forecast(city.latitude, city.longitude, nowEpochSec())).onSuccess { cache.put(city.id, it) }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
 }

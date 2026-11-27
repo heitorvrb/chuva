@@ -1,6 +1,12 @@
 package dev.chuva.work
 
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import dev.chuva.ChuvaApp
+import kotlinx.coroutines.launch
 import androidx.glance.appwidget.updateAll
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -37,18 +43,23 @@ object Scheduling {
         WorkManager.getInstance(context).enqueueUniqueWork("refresh-now", ExistingWorkPolicy.REPLACE, req)
     }
 
-    /** Uma atualização de widget à meia-noite de cada fuso das cidades salvas. */
+    /**
+     * Alarme inexato (dispara mesmo em Doze, sem permissão de alarme exato) na próxima
+     * meia-noite entre os fusos das cidades salvas e o do aparelho.
+     */
     suspend fun scheduleMidnights(context: Context) {
         val g = context.graph
         g.cache.load()
-        val zones = g.cities.cities.value.mapNotNull { g.cache.all.value[it.id]?.zone() }.toSet()
+        val zones = g.cities.cities.value.mapNotNull { g.cache.all.value[it.id]?.zone() }.toSet() + ZoneId.systemDefault()
         val now = Instant.now()
-        val wm = WorkManager.getInstance(context)
-        zones.forEach { z ->
-            val delay = delayUntilNextMidnight(z, now).plusMinutes(1)
-            val req = OneTimeWorkRequestBuilder<MidnightWorker>().setInitialDelay(delay.toMillis(), TimeUnit.MILLISECONDS).build()
-            wm.enqueueUniqueWork("midnight-${z.id}", ExistingWorkPolicy.REPLACE, req)
-        }
+        val next = zones.minOf { delayUntilNextMidnight(it, now) }
+        val at = now.plus(next).plusSeconds(60).toEpochMilli()
+        val am = context.getSystemService(AlarmManager::class.java) ?: return
+        val pi = PendingIntent.getBroadcast(
+            context, 0, Intent(context, MidnightReceiver::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
     }
 }
 
@@ -61,12 +72,19 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     }
 }
 
-class MidnightWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
-        // O cache já tem o dia seguinte (forecast_days=3): redesenha já, depois busca dados novos.
-        RainWidget().updateAll(applicationContext)
-        Scheduling.scheduleMidnights(applicationContext)
-        Scheduling.refreshNow(applicationContext)
-        return Result.success()
+class MidnightReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val pending = goAsync()
+        val app = context.applicationContext as ChuvaApp
+        app.scope.launch {
+            try {
+                // O cache já tem o dia seguinte (forecast_days=3): redesenha já, depois busca dados novos.
+                RainWidget().updateAll(app)
+                Scheduling.scheduleMidnights(app)
+                Scheduling.refreshNow(app)
+            } finally {
+                pending.finish()
+            }
+        }
     }
 }

@@ -28,5 +28,18 @@ fun chartText(context: Context, settings: Settings, mode: ChartMode): ChartText 
     return ChartText(formatValue, formatHour)
 }
 
-fun formatClock(context: Context, epochSec: Long): String =
-    DateFormat.getTimeFormat(context).format(java.util.Date(epochSec * 1000))
+/** "14:00" se foi hoje; "25/11 14:00" (formato do sistema) se foi outro dia. */
+fun formatClock(context: Context, epochSec: Long): String {
+    val date = java.util.Date(epochSec * 1000)
+    val time = DateFormat.getTimeFormat(context).format(date)
+    val sameDay = android.text.format.DateUtils.isToday(epochSec * 1000)
+    return if (sameDay) time else "${DateFormat.getMediumDateFormat(context).format(date)} $time"
+}
+
+/** Código de idioma que a Open-Meteo entende (o Android ainda usa códigos antigos). */
+fun apiLanguage(locale: java.util.Locale): String = when (locale.language) {
+    "in" -> "id"
+    "iw" -> "he"
+    "ji" -> "yi"
+    else -> locale.language
+}

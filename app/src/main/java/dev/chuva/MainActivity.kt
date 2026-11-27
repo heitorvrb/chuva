@@ -2,7 +2,9 @@ package dev.chuva
 
 import android.content.Intent
 import android.os.Bundle
+import android.graphics.Color
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -21,8 +23,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        requestedCity.value = intent?.getStringExtra(EXTRA_CITY_ID)
+        // Fundo sempre escuro: ícones da barra de status sempre claros.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
+        if (savedInstanceState == null) requestedCity.value = intent?.getStringExtra(EXTRA_CITY_ID)
         setContent {
             ChuvaTheme {
                 ChuvaAppUi(vm, requestedCity.value, onRequestHandled = { requestedCity.value = null })

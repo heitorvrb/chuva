@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.CancellationSignal
@@ -33,8 +34,18 @@ class LocationFinder(private val context: Context) {
         if (lm == null || !LocationManagerCompat.isLocationEnabled(lm)) return LocationResult.Disabled
         val providers = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.PASSIVE_PROVIDER)
             .filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
-        for (p in providers.filter { it != LocationManager.PASSIVE_PROVIDER }) {
-            val loc = withTimeoutOrNull(timeoutMs) { currentFrom(p) }
+        // Antes do Android 12, pedir ao GPS só com permissão aproximada lança SecurityException.
+        val gpsAllowed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val active = providers.filter { it != LocationManager.PASSIVE_PROVIDER && (it != LocationManager.GPS_PROVIDER || gpsAllowed) }
+        for (p in active) {
+            val loc = try {
+                withTimeoutOrNull(timeoutMs) { currentFrom(p) }
+            } catch (e: SecurityException) {
+                null
+            } catch (e: IllegalArgumentException) {
+                null
+            }
             if (loc != null) return LocationResult.Found(loc.latitude, loc.longitude)
         }
         val last = providers.mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }

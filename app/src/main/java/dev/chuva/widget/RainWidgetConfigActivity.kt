@@ -67,7 +67,7 @@ class RainWidgetConfigActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             val manager = GlanceAppWidgetManager(this@RainWidgetConfigActivity)
-            val glanceId = manager.getGlanceIdBy(appWidgetId)
+            val glanceId = runCatching { manager.getGlanceIdBy(appWidgetId) }.getOrElse { finish(); return@launch }
             val prefs: Preferences = getAppWidgetState(this@RainWidgetConfigActivity, PreferencesGlanceStateDefinition, glanceId)
             graph.cache.load()
             setContent {

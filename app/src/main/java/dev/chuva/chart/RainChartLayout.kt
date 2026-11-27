@@ -56,19 +56,33 @@ fun layoutRainChart(
     val baselineY = height - hourArea - (if (hours.isEmpty()) 0f else gap)
     val maxMm = values.max()
     val hasValues = maxMm > 0.0
-    val plotTop = if (hasValues || mode == ChartMode.APP) textSize + 2 * gap else gap
     val scale = max(maxMm, MIN_SCALE_MM)
-    val plotHeight = (baselineY - plotTop).coerceAtLeast(0f)
-
     val barWidth = slot * BAR_FRACTION
-    val bars = values.mapIndexed { h, mm ->
-        val bh = (mm / scale * plotHeight).toFloat()
-        BarGeom(h, center(h) - barWidth / 2, baselineY - bh, center(h) + barWidth / 2, baselineY)
+    fun barsFor(plotTop: Float): List<BarGeom> {
+        val plotHeight = (baselineY - plotTop).coerceAtLeast(0f)
+        return values.mapIndexed { h, mm ->
+            val bh = (mm / scale * plotHeight).toFloat()
+            BarGeom(h, center(h) - barWidth / 2, baselineY - bh, center(h) + barWidth / 2, baselineY)
+        }
     }
 
-    val valueLabels = when (mode) {
-        ChartMode.APP -> placeAppLabels(values, bars, width, textSize, gap, measure, formatValue)
-        ChartMode.WIDGET -> if (!hasValues) emptyList() else {
+    var plotTop = if (hasValues || mode == ChartMode.APP) textSize + 2 * gap else gap
+    var bars = barsFor(plotTop)
+    val valueLabels: List<TextGeom>
+    when (mode) {
+        ChartMode.APP -> {
+            // Rótulos escalonados podem pedir mais de uma linha: encolhe as barras até caberem.
+            var labels = placeAppLabels(values, bars, width, textSize, gap, measure, formatValue)
+            repeat(6) {
+                val overflow = -(labels.minOfOrNull { it.y - textSize } ?: 0f)
+                if (overflow <= 0f) return@repeat
+                plotTop = (plotTop + overflow + gap / 2).coerceAtMost(baselineY)
+                bars = barsFor(plotTop)
+                labels = placeAppLabels(values, bars, width, textSize, gap, measure, formatValue)
+            }
+            valueLabels = labels
+        }
+        ChartMode.WIDGET -> valueLabels = if (!hasValues) emptyList() else {
             val h = values.indexOfFirst { it == maxMm }
             val text = formatValue(maxMm)
             val half = measure(text) / 2
@@ -99,6 +113,8 @@ private fun placeAppLabels(
         var y = bars[h].top - gap
         fun collides() = placed.any { (o, ow) ->
             x - w / 2 < o.x + ow / 2 + gap && o.x - ow / 2 < x + w / 2 + gap && y - textSize < o.y && o.y - textSize < y
+        } || bars.any { b ->
+            b.hour != h && b.bottom > b.top && x - w / 2 < b.right && b.left < x + w / 2 && y > b.top - gap / 2
         }
         while (collides()) y -= textSize + gap / 2
         placed += TextGeom(text, x, y) to w

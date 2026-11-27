@@ -116,4 +116,17 @@ class RainChartLayoutTest {
             assertTrue(it.x - w / 2 >= 0f && it.x + w / 2 <= 240f)
         }
     }
+
+    @Test fun appLabelsNeverLeaveTheTopOrCoverBars() {
+        // barras coladas no máximo do dia: rótulos escalonados não podem sair do topo nem cobrir barras
+        val l = layout(rain(10 to 4.0, 11 to 4.0, 12 to 3.9, 13 to 4.0), ChartMode.APP)
+        l.valueLabels.forEach { t ->
+            assertTrue("label top ${t.y - 10f} above canvas", t.y - 10f >= 0f)
+            val w = measure(t.text)
+            l.bars.forEach { b ->
+                val overlap = t.x - w / 2 < b.right && b.left < t.x + w / 2 && t.y - 10f < b.bottom && b.top < t.y
+                assertTrue("label ${t.text} covers bar ${b.hour}", !overlap || b.bottom == b.top)
+            }
+        }
+    }
 }

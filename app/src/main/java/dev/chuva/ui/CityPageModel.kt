@@ -21,6 +21,8 @@ data class CityPageModel(
 )
 
 private const val STALE_AFTER_SEC = 90 * 60
+/** Mais velho que isso, a "temperatura atual" já não é atual: some da tela. */
+private const val CURRENT_TEMP_MAX_AGE_SEC = 3 * 60 * 60
 
 fun buildCityPageModel(
     city: City,
@@ -36,7 +38,9 @@ fun buildCityPageModel(
     val fmt = { c: Double? -> c?.let { formatTemp(it, settings.tempUnit) } }
     return CityPageModel(
         title = city.name,
-        currentTemp = if (day == DaySelection.TODAY) fmt(forecast.currentTempC) else null,
+        currentTemp = if (day == DaySelection.TODAY && now.epochSecond - forecast.fetchedAtEpochSec <= CURRENT_TEMP_MAX_AGE_SEC) {
+            fmt(forecast.currentTempC)
+        } else null,
         minTemp = fmt(view?.minC),
         maxTemp = fmt(view?.maxC),
         precipMm = view?.precipMm,

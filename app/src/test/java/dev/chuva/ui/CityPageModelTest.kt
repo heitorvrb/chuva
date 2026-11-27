@@ -13,9 +13,9 @@ import java.time.Instant
 class CityPageModelTest {
     private val city = City("a", "São Paulo", 0.0, 0.0)
     private val c = Settings(TempUnit.CELSIUS, PrecipUnit.MM)
-    private val forecast = parseForecast(javaClass.classLoader!!.getResource("forecast.json")!!.readText(), fetchedAtEpochSec = 1_795_800_000)
     // 2026-11-27T18:00 em São Paulo
     private val now = Instant.parse("2026-11-27T21:00:00Z")
+    private val forecast = parseForecast(javaClass.classLoader!!.getResource("forecast.json")!!.readText(), fetchedAtEpochSec = now.epochSecond - 30 * 60)
 
     @Test fun today() {
         val m = buildCityPageModel(city, forecast, c, DaySelection.TODAY, now)
@@ -49,5 +49,15 @@ class CityPageModelTest {
         assertNull(fresh.staleSinceEpochSec)
         val old = buildCityPageModel(city, forecast.copy(fetchedAtEpochSec = now.epochSecond - 3 * 60 * 60), c, DaySelection.TODAY, now)
         assertEquals(now.epochSecond - 3 * 60 * 60, old.staleSinceEpochSec)
+    }
+
+    @Test fun oldDataHidesCurrentTemp() {
+        val m = buildCityPageModel(city, forecast.copy(fetchedAtEpochSec = now.epochSecond - 4 * 60 * 60), c, DaySelection.TODAY, now)
+        assertNull(m.currentTemp)
+    }
+
+    @Test fun recentDataKeepsCurrentTemp() {
+        val m = buildCityPageModel(city, forecast.copy(fetchedAtEpochSec = now.epochSecond - 2 * 60 * 60), c, DaySelection.TODAY, now)
+        assertEquals("23°", m.currentTemp)
     }
 }

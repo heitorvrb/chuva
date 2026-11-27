@@ -34,6 +34,10 @@
         </activity>
 
         <receiver
+            android:name=".work.MidnightReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".widget.RainWidgetReceiver"
             android:exported="true"
             android:label="@string/app_name">

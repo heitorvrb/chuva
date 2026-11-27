@@ -12,6 +12,7 @@ import dev.chuva.graph
 import dev.chuva.location.LocationResult
 import dev.chuva.widget.RainWidget
 import dev.chuva.work.Scheduling
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -73,7 +74,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         searchJob = viewModelScope.launch {
             delay(350)
             _search.value = _search.value.copy(loading = true)
-            val r = runCatching { g.api.search(q, Locale.getDefault().language) }
+            val r = try {
+                Result.success(g.api.search(q, apiLanguage(Locale.getDefault())))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
             _search.value = _search.value.copy(
                 loading = false,
                 results = r.getOrDefault(emptyList()),
@@ -88,8 +95,22 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearSearch() { searchJob?.cancel(); _search.value = SearchState() }
 
+    private var adding = false
+
     fun addCity(c: CityCandidate) {
+        if (adding) return
+        adding = true
         viewModelScope.launch {
+            try {
+                addCityNow(c)
+            } finally {
+                adding = false
+            }
+        }
+    }
+
+    private suspend fun addCityNow(c: CityCandidate) {
+        run {
             val city = g.cities.add(c.name, c.latitude, c.longitude)
             clearSearch()
             g.forecasts.refresh(city)
