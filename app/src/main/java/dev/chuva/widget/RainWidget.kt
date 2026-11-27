@@ -4,6 +4,8 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,8 +73,11 @@ class RainWidget : GlanceAppWidget() {
         val prefs = currentState<Preferences>()
         val opacity = prefs[WidgetKeys.OPACITY] ?: WidgetKeys.DEFAULT_OPACITY
         val g = context.graph
-        val city = prefs[WidgetKeys.CITY_ID]?.let { g.cities.get(it) }
-        val forecast = city?.let { g.cache.all.value[it.id] }
+        val cities by g.cities.cities.collectAsState()
+        val forecasts by g.cache.all.collectAsState()
+        val settings by g.settings.settings.collectAsState()
+        val city = prefs[WidgetKeys.CITY_ID]?.let { id -> cities.firstOrNull { it.id == id } }
+        val forecast = city?.let { forecasts[it.id] }
         val day = forecast?.dayView(forecast.localToday(Instant.now()))
 
         val configure = Intent(context, RainWidgetConfigActivity::class.java)
@@ -100,7 +105,7 @@ class RainWidget : GlanceAppWidget() {
                     val bmp = renderRainChartBitmap(
                         day.precipMm, w, h, ChartMode.WIDGET, density,
                         textSizePx = 10f * density * context.resources.configuration.fontScale.coerceAtMost(1.3f),
-                        text = chartText(context, g.settings.settings.value, ChartMode.WIDGET),
+                        text = chartText(context, settings, ChartMode.WIDGET),
                     )
                     Image(
                         provider = ImageProvider(bmp),

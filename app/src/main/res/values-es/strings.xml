@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Hoy</string>
+    <string name="tomorrow">Mañana</string>
+    <string name="min_temp">mín %1$s</string>
+    <string name="max_temp">máx %1$s</string>
+    <string name="rain_chart_description">Gráfico de lluvia por hora</string>
+    <string name="cities">Ciudades</string>
+    <string name="add_city">Añadir ciudad</string>
+    <string name="search_city">Buscar ciudad</string>
+    <string name="use_my_location">Usar mi ubicación</string>
+    <string name="my_location">Mi ubicación</string>
+    <string name="rename">Renombrar</string>
+    <string name="remove">Eliminar</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Atrás</string>
+    <string name="settings">Ajustes</string>
+    <string name="temperature">Temperatura</string>
+    <string name="rain">Lluvia</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Milímetros (mm)</string>
+    <string name="inches">Pulgadas (in)</string>
+    <string name="empty_cities">Añade una ciudad para ver el pronóstico de lluvia por hora.</string>
+    <string name="no_forecast">Aún no hay pronóstico</string>
+    <string name="updated_at">Actualizado a las %1$s</string>
+    <string name="location_denied">Permiso de ubicación denegado.</string>
+    <string name="location_disabled">La ubicación está desactivada.</string>
+    <string name="location_unavailable">No se pudo obtener tu ubicación.</string>
+    <string name="search_failed">La búsqueda falló. Revisa tu conexión.</string>
+    <string name="no_results">No se encontraron ciudades.</string>
+    <string name="widget_description">Lluvia por hora de hoy</string>
+    <string name="widget_pick_city">Elige una ciudad</string>
+    <string name="widget_no_data">Sin datos</string>
+    <string name="widget_opacity">Opacidad del fondo</string>
+    <string name="widget_city">Ciudad</string>
+    <string name="widget_no_cities">Abre Chuva y añade una ciudad primero.</string>
+    <string name="open_app">Abrir Chuva</string>
+</resources>

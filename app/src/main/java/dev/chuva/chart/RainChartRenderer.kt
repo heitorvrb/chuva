@@ -75,7 +75,7 @@ fun renderRainChartBitmap(
 @Composable
 fun RainChart(precipMm: List<Double>, text: ChartText, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
-    val textPx = with(density) { 12f * fontScale * this.density }
+    val textPx = with(density) { 11f * fontScale * this.density }
     ComposeCanvas(modifier) {
         drawIntoCanvas { c ->
             drawRainChart(c.nativeCanvas, precipMm, size.width, size.height, ChartMode.APP, density.density, textPx, text)

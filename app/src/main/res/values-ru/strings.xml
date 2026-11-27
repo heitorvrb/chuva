@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Сегодня</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="min_temp">мин %1$s</string>
+    <string name="max_temp">макс %1$s</string>
+    <string name="rain_chart_description">Почасовой график осадков</string>
+    <string name="cities">Города</string>
+    <string name="add_city">Добавить город</string>
+    <string name="search_city">Поиск города</string>
+    <string name="use_my_location">Моё местоположение</string>
+    <string name="my_location">Моё местоположение</string>
+    <string name="rename">Переименовать</string>
+    <string name="remove">Удалить</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="back">Назад</string>
+    <string name="settings">Настройки</string>
+    <string name="temperature">Температура</string>
+    <string name="rain">Осадки</string>
+    <string name="celsius">Цельсий (°C)</string>
+    <string name="fahrenheit">Фаренгейт (°F)</string>
+    <string name="millimeters">Миллиметры (мм)</string>
+    <string name="inches">Дюймы (in)</string>
+    <string name="empty_cities">Добавьте город, чтобы видеть почасовой прогноз осадков.</string>
+    <string name="no_forecast">Прогноза пока нет</string>
+    <string name="updated_at">Обновлено в %1$s</string>
+    <string name="location_denied">Доступ к местоположению запрещён.</string>
+    <string name="location_disabled">Определение местоположения выключено.</string>
+    <string name="location_unavailable">Не удалось определить местоположение.</string>
+    <string name="search_failed">Поиск не удался. Проверьте подключение.</string>
+    <string name="no_results">Города не найдены.</string>
+    <string name="widget_description">Осадки по часам на сегодня</string>
+    <string name="widget_pick_city">Выберите город</string>
+    <string name="widget_no_data">Нет данных</string>
+    <string name="widget_opacity">Прозрачность фона</string>
+    <string name="widget_city">Город</string>
+    <string name="widget_no_cities">Сначала откройте Chuva и добавьте город.</string>
+    <string name="open_app">Открыть Chuva</string>
+</resources>

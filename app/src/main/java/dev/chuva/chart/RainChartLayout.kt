@@ -67,8 +67,7 @@ fun layoutRainChart(
     }
 
     val valueLabels = when (mode) {
-        ChartMode.APP -> values.indices.filter { values[it] > 0.0 }
-            .map { TextGeom(formatValue(values[it]), center(it), bars[it].top - gap) }
+        ChartMode.APP -> placeAppLabels(values, bars, width, textSize, gap, measure, formatValue)
         ChartMode.WIDGET -> if (!hasValues) emptyList() else {
             val h = values.indexOfFirst { it == maxMm }
             val text = formatValue(maxMm)
@@ -81,6 +80,30 @@ fun layoutRainChart(
     val hourLabels = hours.map { TextGeom(formatHour(it), center(it), height - gap) }
     val ticks = if (mode == ChartMode.APP) (0 until 24).map(center) else emptyList()
     return ChartLayout(bars, valueLabels, hourLabels, ticks, baselineY, plotTop)
+}
+
+/**
+ * Um rótulo por barra com chuva, acima dela e dentro da largura. Se encostar num rótulo
+ * vizinho já posto, sobe uma linha (escalonado), como fica legível em barras coladas.
+ */
+private fun placeAppLabels(
+    values: List<Double>, bars: List<BarGeom>, width: Float, textSize: Float, gap: Float,
+    measure: (String) -> Float, formatValue: (Double) -> String,
+): List<TextGeom> {
+    val placed = mutableListOf<Pair<TextGeom, Float>>() // rótulo e largura
+    for (h in values.indices) {
+        if (values[h] <= 0.0) continue
+        val text = formatValue(values[h])
+        val w = measure(text)
+        val x = bars[h].centerX.coerceIn(w / 2, max(w / 2, width - w / 2))
+        var y = bars[h].top - gap
+        fun collides() = placed.any { (o, ow) ->
+            x - w / 2 < o.x + ow / 2 + gap && o.x - ow / 2 < x + w / 2 + gap && y - textSize < o.y && o.y - textSize < y
+        }
+        while (collides()) y -= textSize + gap / 2
+        placed += TextGeom(text, x, y) to w
+    }
+    return placed.map { it.first }
 }
 
 private fun fitsHours(

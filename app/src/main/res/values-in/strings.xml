@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Hari ini</string>
+    <string name="tomorrow">Besok</string>
+    <string name="min_temp">min %1$s</string>
+    <string name="max_temp">maks %1$s</string>
+    <string name="rain_chart_description">Grafik hujan per jam</string>
+    <string name="cities">Kota</string>
+    <string name="add_city">Tambah kota</string>
+    <string name="search_city">Cari kota</string>
+    <string name="use_my_location">Gunakan lokasi saya</string>
+    <string name="my_location">Lokasi saya</string>
+    <string name="rename">Ganti nama</string>
+    <string name="remove">Hapus</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="back">Kembali</string>
+    <string name="settings">Setelan</string>
+    <string name="temperature">Suhu</string>
+    <string name="rain">Hujan</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Milimeter (mm)</string>
+    <string name="inches">Inci (in)</string>
+    <string name="empty_cities">Tambahkan kota untuk melihat prakiraan hujan per jam.</string>
+    <string name="no_forecast">Belum ada prakiraan</string>
+    <string name="updated_at">Diperbarui %1$s</string>
+    <string name="location_denied">Izin lokasi ditolak.</string>
+    <string name="location_disabled">Lokasi dimatikan.</string>
+    <string name="location_unavailable">Tidak dapat memperoleh lokasi Anda.</string>
+    <string name="search_failed">Pencarian gagal. Periksa koneksi Anda.</string>
+    <string name="no_results">Kota tidak ditemukan.</string>
+    <string name="widget_description">Hujan per jam hari ini</string>
+    <string name="widget_pick_city">Pilih kota</string>
+    <string name="widget_no_data">Tidak ada data</string>
+    <string name="widget_opacity">Opasitas latar</string>
+    <string name="widget_city">Kota</string>
+    <string name="widget_no_cities">Buka Chuva dan tambahkan kota terlebih dahulu.</string>
+    <string name="open_app">Buka Chuva</string>
+</resources>

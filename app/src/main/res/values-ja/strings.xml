@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">今日</string>
+    <string name="tomorrow">明日</string>
+    <string name="min_temp">最低 %1$s</string>
+    <string name="max_temp">最高 %1$s</string>
+    <string name="rain_chart_description">1時間ごとの降水量グラフ</string>
+    <string name="cities">都市</string>
+    <string name="add_city">都市を追加</string>
+    <string name="search_city">都市を検索</string>
+    <string name="use_my_location">現在地を使用</string>
+    <string name="my_location">現在地</string>
+    <string name="rename">名前を変更</string>
+    <string name="remove">削除</string>
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="back">戻る</string>
+    <string name="settings">設定</string>
+    <string name="temperature">気温</string>
+    <string name="rain">降水量</string>
+    <string name="celsius">摂氏 (°C)</string>
+    <string name="fahrenheit">華氏 (°F)</string>
+    <string name="millimeters">ミリメートル (mm)</string>
+    <string name="inches">インチ (in)</string>
+    <string name="empty_cities">都市を追加すると1時間ごとの降水予報が表示されます。</string>
+    <string name="no_forecast">予報はまだありません</string>
+    <string name="updated_at">%1$s に更新</string>
+    <string name="location_denied">位置情報の権限が拒否されました。</string>
+    <string name="location_disabled">位置情報がオフになっています。</string>
+    <string name="location_unavailable">現在地を取得できませんでした。</string>
+    <string name="search_failed">検索に失敗しました。接続を確認してください。</string>
+    <string name="no_results">都市が見つかりません。</string>
+    <string name="widget_description">今日の1時間ごとの降水量</string>
+    <string name="widget_pick_city">都市を選択</string>
+    <string name="widget_no_data">データなし</string>
+    <string name="widget_opacity">背景の不透明度</string>
+    <string name="widget_city">都市</string>
+    <string name="widget_no_cities">先に Chuva を開いて都市を追加してください。</string>
+    <string name="open_app">Chuva を開く</string>
+</resources>

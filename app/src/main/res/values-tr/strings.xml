@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Bugün</string>
+    <string name="tomorrow">Yarın</string>
+    <string name="min_temp">en düşük %1$s</string>
+    <string name="max_temp">en yüksek %1$s</string>
+    <string name="rain_chart_description">Saatlik yağış grafiği</string>
+    <string name="cities">Şehirler</string>
+    <string name="add_city">Şehir ekle</string>
+    <string name="search_city">Şehir ara</string>
+    <string name="use_my_location">Konumumu kullan</string>
+    <string name="my_location">Konumum</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="remove">Kaldır</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
+    <string name="back">Geri</string>
+    <string name="settings">Ayarlar</string>
+    <string name="temperature">Sıcaklık</string>
+    <string name="rain">Yağış</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Milimetre (mm)</string>
+    <string name="inches">İnç (in)</string>
+    <string name="empty_cities">Saatlik yağış tahminini görmek için bir şehir ekleyin.</string>
+    <string name="no_forecast">Henüz tahmin yok</string>
+    <string name="updated_at">Güncellendi: %1$s</string>
+    <string name="location_denied">Konum izni reddedildi.</string>
+    <string name="location_disabled">Konum kapalı.</string>
+    <string name="location_unavailable">Konumunuz alınamadı.</string>
+    <string name="search_failed">Arama başarısız. Bağlantınızı kontrol edin.</string>
+    <string name="no_results">Şehir bulunamadı.</string>
+    <string name="widget_description">Bugünün saatlik yağışı</string>
+    <string name="widget_pick_city">Bir şehir seçin</string>
+    <string name="widget_no_data">Veri yok</string>
+    <string name="widget_opacity">Arka plan opaklığı</string>
+    <string name="widget_city">Şehir</string>
+    <string name="widget_no_cities">Önce Chuva\'yı açıp bir şehir ekleyin.</string>
+    <string name="open_app">Chuva\'yı aç</string>
+</resources>

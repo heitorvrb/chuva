@@ -97,4 +97,23 @@ class RainChartLayoutTest {
     @Test fun widgetHourLabelsNoneWhenTiny() {
         assertTrue(layout(List(24) { 0.0 }, ChartMode.WIDGET, width = 20f, hour = { "$it:00" }).hourLabels.isEmpty())
     }
+
+    @Test fun appLabelsDoNotOverlap() {
+        // rótulos "v0.2"/"v0.3" têm 24 px e as barras ficam a 10 px: precisam escalonar
+        val l = layout(rain(19 to 0.2, 20 to 0.3, 21 to 0.1), ChartMode.APP)
+        val boxes = l.valueLabels.map { val w = measure(it.text); floatArrayOf(it.x - w / 2, it.y - 10f, it.x + w / 2, it.y) }
+        for (i in boxes.indices) for (j in i + 1 until boxes.size) {
+            val a = boxes[i]; val b = boxes[j]
+            val overlap = a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+            assertTrue("labels $i and $j overlap", !overlap)
+        }
+    }
+
+    @Test fun appLabelsStayInsideWidth() {
+        val l = layout(rain(0 to 0.3, 23 to 0.3), ChartMode.APP)
+        l.valueLabels.forEach {
+            val w = measure(it.text)
+            assertTrue(it.x - w / 2 >= 0f && it.x + w / 2 <= 240f)
+        }
+    }
 }

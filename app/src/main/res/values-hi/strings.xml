@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">आज</string>
+    <string name="tomorrow">कल</string>
+    <string name="min_temp">न्यूनतम %1$s</string>
+    <string name="max_temp">अधिकतम %1$s</string>
+    <string name="rain_chart_description">प्रति घंटा बारिश का ग्राफ़</string>
+    <string name="cities">शहर</string>
+    <string name="add_city">शहर जोड़ें</string>
+    <string name="search_city">शहर खोजें</string>
+    <string name="use_my_location">मेरी लोकेशन इस्तेमाल करें</string>
+    <string name="my_location">मेरी लोकेशन</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="remove">हटाएं</string>
+    <string name="save">सेव करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="back">वापस</string>
+    <string name="settings">सेटिंग</string>
+    <string name="temperature">तापमान</string>
+    <string name="rain">बारिश</string>
+    <string name="celsius">सेल्सियस (°C)</string>
+    <string name="fahrenheit">फ़ारेनहाइट (°F)</string>
+    <string name="millimeters">मिलीमीटर (mm)</string>
+    <string name="inches">इंच (in)</string>
+    <string name="empty_cities">हर घंटे की बारिश का पूर्वानुमान देखने के लिए शहर जोड़ें।</string>
+    <string name="no_forecast">अभी कोई पूर्वानुमान नहीं</string>
+    <string name="updated_at">%1$s पर अपडेट किया गया</string>
+    <string name="location_denied">लोकेशन की अनुमति नहीं मिली।</string>
+    <string name="location_disabled">लोकेशन बंद है।</string>
+    <string name="location_unavailable">आपकी लोकेशन नहीं मिल सकी।</string>
+    <string name="search_failed">खोज विफल रही। अपना कनेक्शन जांचें।</string>
+    <string name="no_results">कोई शहर नहीं मिला।</string>
+    <string name="widget_description">आज की प्रति घंटा बारिश</string>
+    <string name="widget_pick_city">शहर चुनें</string>
+    <string name="widget_no_data">कोई डेटा नहीं</string>
+    <string name="widget_opacity">बैकग्राउंड की अपारदर्शिता</string>
+    <string name="widget_city">शहर</string>
+    <string name="widget_no_cities">पहले Chuva खोलें और एक शहर जोड़ें।</string>
+    <string name="open_app">Chuva खोलें</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Aujourd\'hui</string>
+    <string name="tomorrow">Demain</string>
+    <string name="min_temp">min %1$s</string>
+    <string name="max_temp">max %1$s</string>
+    <string name="rain_chart_description">Graphique de pluie horaire</string>
+    <string name="cities">Villes</string>
+    <string name="add_city">Ajouter une ville</string>
+    <string name="search_city">Rechercher une ville</string>
+    <string name="use_my_location">Utiliser ma position</string>
+    <string name="my_location">Ma position</string>
+    <string name="rename">Renommer</string>
+    <string name="remove">Supprimer</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="back">Retour</string>
+    <string name="settings">Paramètres</string>
+    <string name="temperature">Température</string>
+    <string name="rain">Pluie</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Millimètres (mm)</string>
+    <string name="inches">Pouces (in)</string>
+    <string name="empty_cities">Ajoutez une ville pour voir la pluie prévue heure par heure.</string>
+    <string name="no_forecast">Pas encore de prévision</string>
+    <string name="updated_at">Mis à jour à %1$s</string>
+    <string name="location_denied">Autorisation de localisation refusée.</string>
+    <string name="location_disabled">La localisation est désactivée.</string>
+    <string name="location_unavailable">Impossible d\'obtenir votre position.</string>
+    <string name="search_failed">La recherche a échoué. Vérifiez votre connexion.</string>
+    <string name="no_results">Aucune ville trouvée.</string>
+    <string name="widget_description">Pluie heure par heure aujourd\'hui</string>
+    <string name="widget_pick_city">Choisissez une ville</string>
+    <string name="widget_no_data">Aucune donnée</string>
+    <string name="widget_opacity">Opacité du fond</string>
+    <string name="widget_city">Ville</string>
+    <string name="widget_no_cities">Ouvrez Chuva et ajoutez d\'abord une ville.</string>
+    <string name="open_app">Ouvrir Chuva</string>
+</resources>

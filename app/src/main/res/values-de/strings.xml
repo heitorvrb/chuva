@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="min_temp">min. %1$s</string>
+    <string name="max_temp">max. %1$s</string>
+    <string name="rain_chart_description">Stündliches Regendiagramm</string>
+    <string name="cities">Orte</string>
+    <string name="add_city">Ort hinzufügen</string>
+    <string name="search_city">Ort suchen</string>
+    <string name="use_my_location">Meinen Standort verwenden</string>
+    <string name="my_location">Mein Standort</string>
+    <string name="rename">Umbenennen</string>
+    <string name="remove">Entfernen</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="back">Zurück</string>
+    <string name="settings">Einstellungen</string>
+    <string name="temperature">Temperatur</string>
+    <string name="rain">Regen</string>
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="millimeters">Millimeter (mm)</string>
+    <string name="inches">Zoll (in)</string>
+    <string name="empty_cities">Füge einen Ort hinzu, um die stündliche Regenvorhersage zu sehen.</string>
+    <string name="no_forecast">Noch keine Vorhersage</string>
+    <string name="updated_at">Aktualisiert um %1$s</string>
+    <string name="location_denied">Standortberechtigung verweigert.</string>
+    <string name="location_disabled">Standort ist deaktiviert.</string>
+    <string name="location_unavailable">Standort konnte nicht ermittelt werden.</string>
+    <string name="search_failed">Suche fehlgeschlagen. Prüfe deine Verbindung.</string>
+    <string name="no_results">Keine Orte gefunden.</string>
+    <string name="widget_description">Stündlicher Regen heute</string>
+    <string name="widget_pick_city">Ort wählen</string>
+    <string name="widget_no_data">Keine Daten</string>
+    <string name="widget_opacity">Hintergrund-Deckkraft</string>
+    <string name="widget_city">Ort</string>
+    <string name="widget_no_cities">Öffne Chuva und füge zuerst einen Ort hinzu.</string>
+    <string name="open_app">Chuva öffnen</string>
+</resources>

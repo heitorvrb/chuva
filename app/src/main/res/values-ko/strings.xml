@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today">오늘</string>
+    <string name="tomorrow">내일</string>
+    <string name="min_temp">최저 %1$s</string>
+    <string name="max_temp">최고 %1$s</string>
+    <string name="rain_chart_description">시간별 강수량 그래프</string>
+    <string name="cities">도시</string>
+    <string name="add_city">도시 추가</string>
+    <string name="search_city">도시 검색</string>
+    <string name="use_my_location">내 위치 사용</string>
+    <string name="my_location">내 위치</string>
+    <string name="rename">이름 바꾸기</string>
+    <string name="remove">삭제</string>
+    <string name="save">저장</string>
+    <string name="cancel">취소</string>
+    <string name="back">뒤로</string>
+    <string name="settings">설정</string>
+    <string name="temperature">기온</string>
+    <string name="rain">강수</string>
+    <string name="celsius">섭씨 (°C)</string>
+    <string name="fahrenheit">화씨 (°F)</string>
+    <string name="millimeters">밀리미터 (mm)</string>
+    <string name="inches">인치 (in)</string>
+    <string name="empty_cities">도시를 추가하면 시간별 강수 예보를 볼 수 있습니다.</string>
+    <string name="no_forecast">아직 예보가 없습니다</string>
+    <string name="updated_at">%1$s 업데이트</string>
+    <string name="location_denied">위치 권한이 거부되었습니다.</string>
+    <string name="location_disabled">위치가 꺼져 있습니다.</string>
+    <string name="location_unavailable">위치를 가져올 수 없습니다.</string>
+    <string name="search_failed">검색에 실패했습니다. 연결을 확인하세요.</string>
+    <string name="no_results">도시를 찾을 수 없습니다.</string>
+    <string name="widget_description">오늘의 시간별 강수량</string>
+    <string name="widget_pick_city">도시 선택</string>
+    <string name="widget_no_data">데이터 없음</string>
+    <string name="widget_opacity">배경 불투명도</string>
+    <string name="widget_city">도시</string>
+    <string name="widget_no_cities">먼저 Chuva를 열고 도시를 추가하세요.</string>
+    <string name="open_app">Chuva 열기</string>
+</resources>
