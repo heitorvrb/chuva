@@ -43,7 +43,7 @@ class AppGraph(private val context: Context) {
     }
 }
 
-class ChuvaApp : Application() {
+open class ChuvaApp : Application() {
     lateinit var graph: AppGraph
         private set
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -51,6 +51,11 @@ class ChuvaApp : Application() {
     override fun onCreate() {
         super.onCreate()
         graph = AppGraph(this)
+        startBackgroundWork()
+    }
+
+    /** Agenda a atualização horária e a virada do dia. Os testes de tela desligam isto. */
+    protected open fun startBackgroundWork() {
         Scheduling.schedulePeriodic(this)
         scope.launch { runCatching { Scheduling.scheduleMidnights(this@ChuvaApp) } }
     }

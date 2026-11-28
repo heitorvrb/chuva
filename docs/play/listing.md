@@ -48,4 +48,4 @@ Weather data by Open-Meteo.com (CC BY 4.0).
 
 - Ícone 512×512: `docs/play/icon-512.png`
 - Gráfico de recursos 1024×500: `docs/play/feature-graphic.png`
-- Capturas de tela do celular: mínimo 2 (recomendado 4–8), 9:16. Sugestão: tela principal escura, tela principal clara, aba Amanhã, lista de cidades, widget na tela inicial.
+- Capturas de tela (1080×1920): `docs/play/screenshots/` — pt-BR-* para a ficha em português, en-US-* para a em inglês. Gerar de novo: `./gradlew testDebugUnitTest --tests "*PlayScreenshots" -PscreenshotsDir=$PWD/docs/play/screenshots`

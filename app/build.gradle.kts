@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.heitorvrb.chuva"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.1.2"
+        versionCode = 4
+        versionName = "1.0.0"
     }
 
     // Chave de assinatura em signing/ (fora do git): release.jks e signing.properties.
@@ -66,6 +66,8 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             all {
+                // Prints da Play: ./gradlew testDebugUnitTest --tests '*PlayScreenshots' -PscreenshotsDir=<pasta>
+                it.systemProperty("screenshots.dir", project.findProperty("screenshotsDir")?.toString() ?: "")
                 // Robolectric no JDK 25 precisa acessar internals de java.base.
                 it.jvmArgs(
                     "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
@@ -104,4 +106,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.coroutines.test)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
