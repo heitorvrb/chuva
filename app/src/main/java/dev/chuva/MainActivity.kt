@@ -23,10 +23,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Fundo sempre escuro: ícones da barra de status sempre claros.
+        // Ícones das barras do sistema seguem o modo claro/escuro do sistema, como o app.
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
         )
         if (savedInstanceState == null) requestedCity.value = intent?.getStringExtra(EXTRA_CITY_ID)
         setContent {

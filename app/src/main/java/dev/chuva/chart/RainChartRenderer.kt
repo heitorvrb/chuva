@@ -15,8 +15,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.core.graphics.createBitmap
 
 const val RAIN_BLUE = 0xFF2EA3F2.toInt()
-private const val AXIS_GREY = 0xFF9E9E9E.toInt()
-private const val HOUR_TEXT = 0xFFD0D0D0.toInt()
+
+/** Cores do gráfico (ARGB). O widget usa sempre DARK, porque o fundo dele é preto. */
+data class ChartColors(val bar: Int, val valueText: Int, val axis: Int, val hourText: Int) {
+    companion object {
+        val DARK = ChartColors(RAIN_BLUE, RAIN_BLUE, 0xFF9E9E9E.toInt(), 0xFFD0D0D0.toInt())
+        val LIGHT = ChartColors(RAIN_BLUE, 0xFF1A7FC4.toInt(), 0xFF9E9E9E.toInt(), 0xFF555555.toInt())
+    }
+}
 
 /** Textos que o gráfico precisa: valor em mm/in e rótulo de hora. */
 class ChartText(val formatValue: (Double) -> String, val formatHour: (Int) -> String)
@@ -31,20 +37,21 @@ fun drawRainChart(
     density: Float,
     textSizePx: Float,
     text: ChartText,
+    colors: ChartColors = ChartColors.DARK,
 ) {
     val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = RAIN_BLUE; textSize = textSizePx; textAlign = Paint.Align.CENTER
+        color = colors.valueText; textSize = textSizePx; textAlign = Paint.Align.CENTER
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     val hourPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = HOUR_TEXT; textSize = textSizePx; textAlign = Paint.Align.CENTER
+        color = colors.hourText; textSize = textSizePx; textAlign = Paint.Align.CENTER
     }
     val layout = layoutRainChart(
         precipMm, width, height, mode, textSizePx, density,
         measure = { valuePaint.measureText(it) }, formatValue = text.formatValue, formatHour = text.formatHour,
     )
-    val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = RAIN_BLUE }
-    val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AXIS_GREY; strokeWidth = density }
+    val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.bar }
+    val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.axis; strokeWidth = density }
 
     canvas.drawLine(0f, layout.baselineY, width, layout.baselineY, axisPaint)
     layout.ticks.forEach { x -> canvas.drawLine(x, layout.baselineY, x, layout.baselineY + 5f * density, axisPaint) }
@@ -73,12 +80,12 @@ fun renderRainChartBitmap(
 }
 
 @Composable
-fun RainChart(precipMm: List<Double>, text: ChartText, modifier: Modifier = Modifier) {
+fun RainChart(precipMm: List<Double>, text: ChartText, colors: ChartColors, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val textPx = with(density) { 11f * fontScale * this.density }
     ComposeCanvas(modifier) {
         drawIntoCanvas { c ->
-            drawRainChart(c.nativeCanvas, precipMm, size.width, size.height, ChartMode.APP, density.density, textPx, text)
+            drawRainChart(c.nativeCanvas, precipMm, size.width, size.height, ChartMode.APP, density.density, textPx, text, colors)
         }
     }
 }

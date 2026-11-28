@@ -84,7 +84,7 @@ fun ChuvaApp(vm: MainViewModel, requestedCityId: String?, onRequestHandled: () -
     LaunchedEffect(requestedCityId) { if (requestedCityId != null) screen = Screen.MAIN }
     BackHandler(enabled = screen != Screen.MAIN) { screen = Screen.MAIN; vm.clearSearch() }
 
-    Box(Modifier.fillMaxSize().background(Background).safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().background(chuvaColors.background).safeDrawingPadding()) {
         when {
             screen == Screen.SETTINGS -> SettingsScreen(vm) { screen = Screen.MAIN }
             screen == Screen.CITIES || cities.isEmpty() -> CitiesScreen(vm, canGoBack = cities.isNotEmpty()) {
@@ -125,7 +125,7 @@ private fun MainScreen(
                     cities.indices.forEach { i ->
                         Box(
                             Modifier.size(7.dp).clip(CircleShape)
-                                .background(if (i == pager.currentPage) Color.White else Color(0xFF555555))
+                                .background(if (i == pager.currentPage) chuvaColors.text else chuvaColors.dotInactive)
                                 .clickable { scope.launch { pager.animateScrollToPage(i) } }
                         )
                     }
@@ -150,16 +150,16 @@ private fun CityPage(vm: MainViewModel, city: City, day: DaySelection, onDay: (D
 
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(16.dp))
-        Text(model.title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+        Text(model.title, style = MaterialTheme.typography.headlineSmall, color = chuvaColors.text)
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             if (model.currentTemp != null) {
-                Text(model.currentTemp, fontSize = 64.sp, color = Color.White, lineHeight = 64.sp)
+                Text(model.currentTemp, fontSize = 64.sp, color = chuvaColors.text, lineHeight = 64.sp)
                 Spacer(Modifier.width(16.dp))
             }
             Column(Modifier.padding(bottom = 10.dp)) {
-                model.minTemp?.let { Text(stringResource(R.string.min_temp, it), color = Color(0xFFBBBBBB)) }
-                model.maxTemp?.let { Text(stringResource(R.string.max_temp, it), color = Color(0xFFBBBBBB)) }
+                model.minTemp?.let { Text(stringResource(R.string.min_temp, it), color = chuvaColors.textSecondary) }
+                model.maxTemp?.let { Text(stringResource(R.string.max_temp, it), color = chuvaColors.textSecondary) }
             }
         }
         Spacer(Modifier.height(20.dp))
@@ -174,7 +174,7 @@ private fun CityPage(vm: MainViewModel, city: City, day: DaySelection, onDay: (D
         }
         Spacer(Modifier.height(16.dp))
         Box(
-            Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp)).background(Surface).padding(12.dp),
+            Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp)).background(chuvaColors.card).padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
             val precip = model.precipMm
@@ -184,18 +184,19 @@ private fun CityPage(vm: MainViewModel, city: City, day: DaySelection, onDay: (D
                     RainChart(
                         precip,
                         chartText(context, settings, ChartMode.APP),
+                        chuvaColors.chart,
                         Modifier.fillMaxSize().semantics { contentDescription = desc },
                     )
                 }
                 refreshing -> CircularProgressIndicator()
-                else -> Text(stringResource(R.string.no_forecast), color = Color(0xFFBBBBBB))
+                else -> Text(stringResource(R.string.no_forecast), color = chuvaColors.textSecondary)
             }
         }
         model.staleSinceEpochSec?.let {
             Spacer(Modifier.height(8.dp))
             Text(
                 stringResource(R.string.updated_at, formatClock(context, it)),
-                style = MaterialTheme.typography.bodySmall, color = Color(0xFF888888),
+                style = MaterialTheme.typography.bodySmall, color = chuvaColors.textTertiary,
             )
         }
     }
@@ -209,7 +210,7 @@ private fun TopBar(title: String, canGoBack: Boolean, onBack: () -> Unit) {
         } else {
             Spacer(Modifier.width(16.dp))
         }
-        Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
+        Text(title, style = MaterialTheme.typography.titleLarge, color = chuvaColors.text)
     }
 }
 
@@ -229,7 +230,7 @@ private fun CitiesScreen(vm: MainViewModel, canGoBack: Boolean, onBack: () -> Un
         TopBar(stringResource(R.string.cities), canGoBack, onBack)
         Column(Modifier.padding(horizontal = 16.dp)) {
             if (!canGoBack) {
-                Text(stringResource(R.string.empty_cities), color = Color(0xFFBBBBBB), modifier = Modifier.padding(vertical = 8.dp))
+                Text(stringResource(R.string.empty_cities), color = chuvaColors.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
             }
             OutlinedTextField(
                 value = search.query,
@@ -253,7 +254,7 @@ private fun CitiesScreen(vm: MainViewModel, canGoBack: Boolean, onBack: () -> Un
                 Text(stringResource(R.string.use_my_location))
             }
             message?.let {
-                Text(stringResource(it), color = Color(0xFFFF8A80), modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(it), color = chuvaColors.error, modifier = Modifier.padding(top = 8.dp))
                 LaunchedEffect(it) { kotlinx.coroutines.delay(4000); vm.consumeMessage() }
             }
         }
@@ -261,26 +262,26 @@ private fun CitiesScreen(vm: MainViewModel, canGoBack: Boolean, onBack: () -> Un
         LazyColumn(Modifier.fillMaxSize()) {
             if (search.query.isNotBlank()) {
                 if (search.loading) item { CircularProgressIndicator(Modifier.padding(16.dp)) }
-                search.errorRes?.let { item { Text(stringResource(it), color = Color(0xFFBBBBBB), modifier = Modifier.padding(16.dp)) } }
+                search.errorRes?.let { item { Text(stringResource(it), color = chuvaColors.textSecondary, modifier = Modifier.padding(16.dp)) } }
                 items(search.results) { c ->
                     Column(Modifier.fillMaxWidth().clickable { vm.addCity(c) }.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                        Text(c.name, color = Color.White, style = MaterialTheme.typography.bodyLarge)
+                        Text(c.name, color = chuvaColors.text, style = MaterialTheme.typography.bodyLarge)
                         val sub = listOfNotNull(c.admin1, c.country).distinct().joinToString(", ")
-                        if (sub.isNotEmpty()) Text(sub, color = Color(0xFF999999), style = MaterialTheme.typography.bodySmall)
+                        if (sub.isNotEmpty()) Text(sub, color = chuvaColors.textTertiary, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             } else {
                 items(cities, key = { it.id }) { c ->
                     Row(Modifier.fillMaxWidth().padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (c.isFromLocation) {
-                            Icon(Icons.Default.MyLocation, null, Modifier.size(16.dp), tint = Color(0xFF999999))
+                            Icon(Icons.Default.MyLocation, null, Modifier.size(16.dp), tint = chuvaColors.textTertiary)
                             Spacer(Modifier.width(8.dp))
                         }
-                        Text(c.name, color = Color.White, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        Text(c.name, color = chuvaColors.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                         IconButton(onClick = { renaming = c }) { Icon(Icons.Default.Edit, stringResource(R.string.rename)) }
                         IconButton(onClick = { vm.remove(c.id) }) { Icon(Icons.Default.Delete, stringResource(R.string.remove)) }
                     }
-                    HorizontalDivider(color = Color(0xFF2A2A2A))
+                    HorizontalDivider(color = chuvaColors.divider)
                 }
             }
         }
@@ -312,15 +313,15 @@ private fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(R.string.settings), canGoBack = true, onBack = onBack)
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.temperature), style = MaterialTheme.typography.titleSmall, color = Blue)
+            Text(stringResource(R.string.temperature), style = MaterialTheme.typography.titleSmall, color = chuvaColors.accent)
             Choice(stringResource(R.string.celsius), settings.tempUnit == TempUnit.CELSIUS) { vm.setTempUnit(TempUnit.CELSIUS) }
             Choice(stringResource(R.string.fahrenheit), settings.tempUnit == TempUnit.FAHRENHEIT) { vm.setTempUnit(TempUnit.FAHRENHEIT) }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.rain), style = MaterialTheme.typography.titleSmall, color = Blue)
+            Text(stringResource(R.string.rain), style = MaterialTheme.typography.titleSmall, color = chuvaColors.accent)
             Choice(stringResource(R.string.millimeters), settings.precipUnit == PrecipUnit.MM) { vm.setPrecipUnit(PrecipUnit.MM) }
             Choice(stringResource(R.string.inches), settings.precipUnit == PrecipUnit.INCH) { vm.setPrecipUnit(PrecipUnit.INCH) }
             Spacer(Modifier.height(32.dp))
-            Text(stringResource(R.string.data_source), style = MaterialTheme.typography.bodySmall, color = Color(0xFF888888))
+            Text(stringResource(R.string.data_source), style = MaterialTheme.typography.bodySmall, color = chuvaColors.textTertiary)
         }
     }
 }
@@ -329,6 +330,6 @@ private fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
 private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected = selected, onClick = onClick)
-        Text(label, color = Color.White)
+        Text(label, color = chuvaColors.text)
     }
 }
