@@ -1,20 +1,44 @@
 # Publicação na Google Play
 
-## Antes do primeiro upload
+## Já pronto
 
-- [ ] **applicationId**: hoje é `dev.chuva` (provisório). Não muda depois de publicado — definir o definitivo em `app/build.gradle.kts`.
-- [ ] Gerar a chave de upload em `signing/` (fora do git), como no streak:
-      `signing/release.jks` + `signing/signing.properties` com `CHUVA_KEYSTORE`, `CHUVA_KEYSTORE_PASSWORD`, `CHUVA_KEY_ALIAS`, `CHUVA_KEY_PASSWORD`.
-- [ ] `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
-- [ ] Publicar `docs/privacy-policy.md` numa URL pública (ex.: GitHub Pages) e informar no Console.
+- Pacote: `io.github.heitorvrb.chuva` (permanente).
+- Chave de upload: `signing/upload.jks` + `signing/signing.properties` (fora do git). **Faça backup dos dois** num lugar seguro (gerenciador de senhas). Na Play, use "Play App Signing" (padrão): o Google guarda a chave do app; esta é só a de upload.
+- Bundle: `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
+- Textos e gráficos da ficha: `docs/play/`.
+- Política de privacidade: `docs/privacy-policy.md`, servida pelo GitHub Pages em
+  `https://heitorvrb.github.io/chuva/privacy-policy.html`.
 
-## Data safety (formulário)
+## Para publicar
 
-- Coleta de dados: **Localização aproximada** — *não coletada* no sentido da Play (fica só no aparelho; as coordenadas da cidade vão à Open-Meteo para buscar a previsão: declarar como "compartilhada" com finalidade "Funcionalidade do app", não vinculada ao usuário, opcional).
-- Nenhum outro dado. Sem anúncios. Sem compras. Criptografia em trânsito: sim (HTTPS).
+1. Criar o repositório público `heitorvrb/chuva` no GitHub e enviar o código:
+   ```sh
+   git remote add origin git@github.com:heitorvrb/chuva.git
+   git push -u origin main
+   ```
+2. GitHub → Settings → Pages → Source: *Deploy from a branch*, branch `main`, pasta `/docs`.
+   Conferir que a URL da política abre.
+3. Play Console → Criar app → nome "Chuva", app, gratuito.
+4. Ficha da loja: textos de `docs/play/listing.md`, ícone e gráfico de recursos de `docs/play/`, capturas de tela.
+5. Conteúdo do app:
+   - Política de privacidade: a URL acima.
+   - Anúncios: **não**.
+   - Acesso ao app: tudo disponível sem login.
+   - Classificação de conteúdo: questionário → Livre.
+   - Público-alvo: 13+ (evita exigências de apps infantis).
+   - Data safety: ver abaixo.
+   - App de notícias / governo / saúde / finanças: não.
+6. Conta pessoal nova: a Play exige **teste fechado com 12 testadores por 14 dias** antes da produção.
+   Criar a faixa de teste fechado, subir o AAB, convidar os testadores.
+7. Depois dos 14 dias: pedir acesso à produção e promover a versão.
 
-## Conteúdo da ficha
+## Data safety
 
-- Categoria: Clima. Classificação: Livre.
-- Gratuito e sem anúncios — condição da Open-Meteo gratuita (uso não comercial). Créditos: "Weather data by Open-Meteo.com" (CC BY 4.0) na descrição da loja.
-- Idiomas da ficha: en-US (padrão), pt-BR, es, fr, de, it, ru, tr, id, ja, ko, zh-CN, hi.
+- Localização aproximada: **coletada** (sai do aparelho: as coordenadas vão à Open-Meteo para buscar a previsão).
+  Finalidade: funcionalidade do app. Opcional. Não compartilhada com terceiros para outros fins. Não vinculada à identidade.
+  Processada de forma efêmera pelo serviço de previsão.
+- Nenhum outro dado. Criptografia em trânsito: sim (HTTPS). Exclusão: os dados ficam só no aparelho; desinstalar apaga.
+
+## Nova versão
+
+Aumentar `versionCode` e `versionName` em `app/build.gradle.kts`, `./gradlew bundleRelease`, subir o AAB.

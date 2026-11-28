@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.chuva"
+        applicationId = "io.github.heitorvrb.chuva"
         minSdk = 26
         targetSdk = 36
         versionCode = 3
