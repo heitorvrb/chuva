@@ -18,3 +18,7 @@ App Android com duas informações e uma tela: temperatura e o gráfico de chuva
 O JDK vem do Android Studio (`org.gradle.java.home` em `gradle.properties`).
 
 [Política de privacidade](docs/privacy-policy.md)
+
+## Licença
+
+[GPL-3.0](LICENSE). Dados meteorológicos: Open-Meteo.com (CC BY 4.0).
