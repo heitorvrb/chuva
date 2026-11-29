@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +47,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -134,8 +137,11 @@ private fun MainScreen(
             Spacer(Modifier.weight(1f))
             IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
         }
-        HorizontalPager(pager, Modifier.fillMaxSize(), key = { cities.getOrNull(it)?.id ?: it }) { page ->
-            cities.getOrNull(page)?.let { CityPage(vm, it, day) { d -> day = d } }
+        val refreshing by vm.refreshing.collectAsState()
+        PullToRefreshBox(isRefreshing = refreshing, onRefresh = vm::refresh, modifier = Modifier.fillMaxSize()) {
+            HorizontalPager(pager, Modifier.fillMaxSize(), key = { cities.getOrNull(it)?.id ?: it }) { page ->
+                cities.getOrNull(page)?.let { CityPage(vm, it, day) { d -> day = d } }
+            }
         }
     }
 }
@@ -148,7 +154,8 @@ private fun CityPage(vm: MainViewModel, city: City, day: DaySelection, onDay: (D
     val context = LocalContext.current
     val model = buildCityPageModel(city, forecasts[city.id], settings, day, Instant.now())
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+    // Rolável para o gesto de puxar para atualizar funcionar em toda a página.
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(16.dp))
         Text(model.title, style = MaterialTheme.typography.headlineSmall, color = chuvaColors.text)
         Spacer(Modifier.height(8.dp))
@@ -221,6 +228,7 @@ private fun CitiesScreen(vm: MainViewModel, canGoBack: Boolean, onBack: () -> Un
     val locating by vm.locating.collectAsState()
     val message by vm.message.collectAsState()
     var renaming by remember { mutableStateOf<City?>(null) }
+    var removing by remember { mutableStateOf<City?>(null) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) vm.useMyLocation() else vm.onLocationPermissionDenied()
     }
@@ -279,12 +287,23 @@ private fun CitiesScreen(vm: MainViewModel, canGoBack: Boolean, onBack: () -> Un
                         }
                         Text(c.name, color = chuvaColors.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                         IconButton(onClick = { renaming = c }) { Icon(Icons.Default.Edit, stringResource(R.string.rename)) }
-                        IconButton(onClick = { vm.remove(c.id) }) { Icon(Icons.Default.Delete, stringResource(R.string.remove)) }
+                        IconButton(onClick = { removing = c }) { Icon(Icons.Default.Delete, stringResource(R.string.remove)) }
                     }
                     HorizontalDivider(color = chuvaColors.divider)
                 }
             }
         }
+    }
+
+    removing?.let { c ->
+        AlertDialog(
+            onDismissRequest = { removing = null },
+            text = { Text(stringResource(R.string.remove_city_confirm, c.name)) },
+            confirmButton = {
+                TextButton(onClick = { vm.remove(c.id); removing = null }) { Text(stringResource(R.string.remove)) }
+            },
+            dismissButton = { TextButton(onClick = { removing = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 
     renaming?.let { c ->

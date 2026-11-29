@@ -37,4 +37,5 @@
     <string name="widget_city">Kota</string>
     <string name="widget_no_cities">Buka Chuva dan tambahkan kota terlebih dahulu.</string>
     <string name="open_app">Buka Chuva</string>
+    <string name="remove_city_confirm">Hapus %1$s?</string>
 </resources>

@@ -37,4 +37,5 @@
     <string name="widget_city">都市</string>
     <string name="widget_no_cities">先に Chuva を開いて都市を追加してください。</string>
     <string name="open_app">Chuva を開く</string>
+    <string name="remove_city_confirm">%1$sを削除しますか？</string>
 </resources>

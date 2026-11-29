@@ -37,4 +37,5 @@
     <string name="widget_city">Ville</string>
     <string name="widget_no_cities">Ouvrez Chuva et ajoutez d\'abord une ville.</string>
     <string name="open_app">Ouvrir Chuva</string>
+    <string name="remove_city_confirm">Supprimer %1$s ?</string>
 </resources>
