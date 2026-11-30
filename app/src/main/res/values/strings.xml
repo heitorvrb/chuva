@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Chuva</string>
+    <string name="app_name">Rain</string>
     <string name="data_source" translatable="false">Weather data by Open-Meteo.com (CC BY 4.0)</string>
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
@@ -37,7 +37,7 @@
     <string name="widget_no_data">No data</string>
     <string name="widget_opacity">Background opacity</string>
     <string name="widget_city">City</string>
-    <string name="widget_no_cities">Open Chuva and add a city first.</string>
-    <string name="open_app">Open Chuva</string>
+    <string name="widget_no_cities">Open Rain and add a city first.</string>
+    <string name="open_app">Open Rain</string>
     <string name="remove_city_confirm">Remove %1$s?</string>
 </resources>

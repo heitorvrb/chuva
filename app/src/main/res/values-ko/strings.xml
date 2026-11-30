@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">비</string>
     <string name="today">오늘</string>
     <string name="tomorrow">내일</string>
     <string name="min_temp">최저 %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">데이터 없음</string>
     <string name="widget_opacity">배경 불투명도</string>
     <string name="widget_city">도시</string>
-    <string name="widget_no_cities">먼저 Chuva를 열고 도시를 추가하세요.</string>
-    <string name="open_app">Chuva 열기</string>
+    <string name="widget_no_cities">먼저 비 앱을 열고 도시를 추가하세요.</string>
+    <string name="open_app">비 앱 열기</string>
     <string name="remove_city_confirm">%1$s을(를) 삭제할까요?</string>
 </resources>

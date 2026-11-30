@@ -4,7 +4,7 @@ Pacote: `io.github.heitorvrb.chuva` · Categoria: **Clima** · Preço: **gratuit
 
 ## Português (pt-BR)
 
-**Nome (≤30):** Chuva: chuva por hora
+**Nome (≤30):** Chuva: previsão por hora
 
 **Descrição curta (≤80):** Temperatura e chuva em mm, hora a hora. Uma tela, nenhuma distração.
 
@@ -43,6 +43,10 @@ Chuva shows only what matters: how much rain will fall in each hour of the day.
 • Does not require Google Play Services
 
 Weather data by Open-Meteo.com (CC BY 4.0).
+
+## Nome no celular
+
+O ícone no celular usa a palavra "chuva" no idioma do sistema (`app_name`): Rain, Chuva, Lluvia, Pluie, Regen, Pioggia, Дождь, Yağmur, Hujan, 雨, 비, 雨, बारिश.
 
 ## Gráficos
 

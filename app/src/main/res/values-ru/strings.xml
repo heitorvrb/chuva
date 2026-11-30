@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Дождь</string>
     <string name="today">Сегодня</string>
     <string name="tomorrow">Завтра</string>
     <string name="min_temp">мин %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">Нет данных</string>
     <string name="widget_opacity">Прозрачность фона</string>
     <string name="widget_city">Город</string>
-    <string name="widget_no_cities">Сначала откройте Chuva и добавьте город.</string>
-    <string name="open_app">Открыть Chuva</string>
+    <string name="widget_no_cities">Сначала откройте «Дождь» и добавьте город.</string>
+    <string name="open_app">Открыть «Дождь»</string>
     <string name="remove_city_confirm">Удалить %1$s?</string>
 </resources>

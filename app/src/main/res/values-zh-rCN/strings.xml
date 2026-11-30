@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">雨</string>
     <string name="today">今天</string>
     <string name="tomorrow">明天</string>
     <string name="min_temp">最低 %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">无数据</string>
     <string name="widget_opacity">背景不透明度</string>
     <string name="widget_city">城市</string>
-    <string name="widget_no_cities">请先打开 Chuva 并添加城市。</string>
-    <string name="open_app">打开 Chuva</string>
+    <string name="widget_no_cities">请先打开“雨”并添加城市。</string>
+    <string name="open_app">打开“雨”</string>
     <string name="remove_city_confirm">删除%1$s？</string>
 </resources>

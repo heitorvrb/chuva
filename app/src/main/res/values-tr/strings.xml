@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Yağmur</string>
     <string name="today">Bugün</string>
     <string name="tomorrow">Yarın</string>
     <string name="min_temp">en düşük %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">Veri yok</string>
     <string name="widget_opacity">Arka plan opaklığı</string>
     <string name="widget_city">Şehir</string>
-    <string name="widget_no_cities">Önce Chuva\'yı açıp bir şehir ekleyin.</string>
-    <string name="open_app">Chuva\'yı aç</string>
+    <string name="widget_no_cities">Önce Yağmur uygulamasını açıp bir şehir ekleyin.</string>
+    <string name="open_app">Yağmur\'u aç</string>
     <string name="remove_city_confirm">%1$s kaldırılsın mı?</string>
 </resources>

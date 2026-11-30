@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Chuva</string>
     <string name="today">Hoje</string>
     <string name="tomorrow">Amanhã</string>
     <string name="min_temp">mín %1$s</string>

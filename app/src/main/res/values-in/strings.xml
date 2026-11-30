@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Hujan</string>
     <string name="today">Hari ini</string>
     <string name="tomorrow">Besok</string>
     <string name="min_temp">min %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">Tidak ada data</string>
     <string name="widget_opacity">Opasitas latar</string>
     <string name="widget_city">Kota</string>
-    <string name="widget_no_cities">Buka Chuva dan tambahkan kota terlebih dahulu.</string>
-    <string name="open_app">Buka Chuva</string>
+    <string name="widget_no_cities">Buka Hujan dan tambahkan kota terlebih dahulu.</string>
+    <string name="open_app">Buka Hujan</string>
     <string name="remove_city_confirm">Hapus %1$s?</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Lluvia</string>
     <string name="today">Hoy</string>
     <string name="tomorrow">Mañana</string>
     <string name="min_temp">mín %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">Sin datos</string>
     <string name="widget_opacity">Opacidad del fondo</string>
     <string name="widget_city">Ciudad</string>
-    <string name="widget_no_cities">Abre Chuva y añade una ciudad primero.</string>
-    <string name="open_app">Abrir Chuva</string>
+    <string name="widget_no_cities">Abre Lluvia y añade una ciudad primero.</string>
+    <string name="open_app">Abrir Lluvia</string>
     <string name="remove_city_confirm">¿Eliminar %1$s?</string>
 </resources>

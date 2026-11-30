@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">बारिश</string>
     <string name="today">आज</string>
     <string name="tomorrow">कल</string>
     <string name="min_temp">न्यूनतम %1$s</string>
@@ -35,7 +36,7 @@
     <string name="widget_no_data">कोई डेटा नहीं</string>
     <string name="widget_opacity">बैकग्राउंड की अपारदर्शिता</string>
     <string name="widget_city">शहर</string>
-    <string name="widget_no_cities">पहले Chuva खोलें और एक शहर जोड़ें।</string>
-    <string name="open_app">Chuva खोलें</string>
+    <string name="widget_no_cities">पहले बारिश ऐप खोलें और एक शहर जोड़ें।</string>
+    <string name="open_app">बारिश ऐप खोलें</string>
     <string name="remove_city_confirm">%1$s हटाएं?</string>
 </resources>
