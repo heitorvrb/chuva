@@ -39,4 +39,5 @@
     <string name="widget_no_cities">先に「雨」を開いて都市を追加してください。</string>
     <string name="open_app">「雨」を開く</string>
     <string name="remove_city_confirm">%1$sを削除しますか？</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
 </resources>

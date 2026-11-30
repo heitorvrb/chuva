@@ -39,4 +39,5 @@
     <string name="widget_no_cities">먼저 비 앱을 열고 도시를 추가하세요.</string>
     <string name="open_app">비 앱 열기</string>
     <string name="remove_city_confirm">%1$s을(를) 삭제할까요?</string>
+    <string name="privacy_policy">개인정보처리방침</string>
 </resources>

@@ -39,4 +39,5 @@
     <string name="widget_no_cities">请先打开“雨”并添加城市。</string>
     <string name="open_app">打开“雨”</string>
     <string name="remove_city_confirm">删除%1$s？</string>
+    <string name="privacy_policy">隐私政策</string>
 </resources>

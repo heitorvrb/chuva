@@ -39,4 +39,5 @@
     <string name="widget_no_cities">पहले बारिश ऐप खोलें और एक शहर जोड़ें।</string>
     <string name="open_app">बारिश ऐप खोलें</string>
     <string name="remove_city_confirm">%1$s हटाएं?</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
 </resources>

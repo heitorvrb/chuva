@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Öffne Regen und füge zuerst einen Ort hinzu.</string>
     <string name="open_app">Regen öffnen</string>
     <string name="remove_city_confirm">%1$s entfernen?</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
 </resources>

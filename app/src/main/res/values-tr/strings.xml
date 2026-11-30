@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Önce Yağmur uygulamasını açıp bir şehir ekleyin.</string>
     <string name="open_app">Yağmur\'u aç</string>
     <string name="remove_city_confirm">%1$s kaldırılsın mı?</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
 </resources>

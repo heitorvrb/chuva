@@ -63,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -326,6 +327,8 @@ private fun android.content.Context.dev_chuva_hasLocationPermission(): Boolean =
     androidx.core.content.ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
         android.content.pm.PackageManager.PERMISSION_GRANTED
 
+private const val PRIVACY_POLICY_URL = "https://heitorvrb.github.io/chuva/privacy-policy.html"
+
 @Composable
 private fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsState()
@@ -340,6 +343,13 @@ private fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
             Choice(stringResource(R.string.millimeters), settings.precipUnit == PrecipUnit.MM) { vm.setPrecipUnit(PrecipUnit.MM) }
             Choice(stringResource(R.string.inches), settings.precipUnit == PrecipUnit.INCH) { vm.setPrecipUnit(PrecipUnit.INCH) }
             Spacer(Modifier.height(32.dp))
+            val uri = LocalUriHandler.current
+            Text(
+                stringResource(R.string.privacy_policy),
+                color = chuvaColors.accent,
+                modifier = Modifier.clickable { uri.openUri(PRIVACY_POLICY_URL) }.padding(vertical = 8.dp),
+            )
+            Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.data_source), style = MaterialTheme.typography.bodySmall, color = chuvaColors.textTertiary)
         }
     }

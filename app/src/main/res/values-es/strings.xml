@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Abre Lluvia y añade una ciudad primero.</string>
     <string name="open_app">Abrir Lluvia</string>
     <string name="remove_city_confirm">¿Eliminar %1$s?</string>
+    <string name="privacy_policy">Política de privacidad</string>
 </resources>

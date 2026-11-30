@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Ouvrez Pluie et ajoutez d\'abord une ville.</string>
     <string name="open_app">Ouvrir Pluie</string>
     <string name="remove_city_confirm">Supprimer %1$s ?</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
 </resources>

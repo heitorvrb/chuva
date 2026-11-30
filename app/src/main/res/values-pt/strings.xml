@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Abra o Chuva e adicione uma cidade primeiro.</string>
     <string name="open_app">Abrir o Chuva</string>
     <string name="remove_city_confirm">Remover %1$s?</string>
+    <string name="privacy_policy">Política de privacidade</string>
 </resources>

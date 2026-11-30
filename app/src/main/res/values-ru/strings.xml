@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Сначала откройте «Дождь» и добавьте город.</string>
     <string name="open_app">Открыть «Дождь»</string>
     <string name="remove_city_confirm">Удалить %1$s?</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
 </resources>

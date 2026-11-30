@@ -39,4 +39,5 @@
     <string name="widget_no_cities">Apri Pioggia e aggiungi prima una città.</string>
     <string name="open_app">Apri Pioggia</string>
     <string name="remove_city_confirm">Rimuovere %1$s?</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
 </resources>
